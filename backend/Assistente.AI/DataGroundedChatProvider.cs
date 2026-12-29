@@ -37,11 +37,11 @@ public sealed class DataGroundedChatProvider : IChatProvider
       var financeLine = ExtractFactLine(systemFacts, "Resumo financeiro:");
       if (financeLine is not null)
       {
-        return $"Pelos dados do servidor: {financeLine} Ative o Ollama no computador para eu explicar com mais contexto.";
+        return $"Pelos dados do servidor: {financeLine} Resumo direto do banco, sem texto gerado pelo modelo.";
       }
     }
 
-    return "Não consegui usar o modelo de linguagem nesta pergunta. Confira se o app Ollama está aberto no computador. Enquanto isso, só consigo resumir metas e finanças com os dados reais do banco.";
+    return "Não consegui usar o modelo de linguagem nesta pergunta. Enquanto isso, só consigo resumir metas e finanças com os dados reais do banco.";
   }
 
   private static List<string> ExtractSectionLines(string facts, string marker)

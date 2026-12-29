@@ -1,3 +1,4 @@
+using Assistente.AI;
 using Assistente.Application.Assistant;
 using Microsoft.AspNetCore.Mvc;
 
@@ -8,10 +9,12 @@ namespace Assistente.API.Controllers;
 public sealed class ConversationsController : ControllerBase
 {
   private readonly IAssistantService _assistant;
+  private readonly IChatProvider _chat;
 
-  public ConversationsController(IAssistantService assistant)
+  public ConversationsController(IAssistantService assistant, IChatProvider chat)
   {
     _assistant = assistant;
+    _chat = chat;
   }
 
   [HttpGet("messages")]
@@ -30,7 +33,7 @@ public sealed class ConversationsController : ControllerBase
     return Ok(new
     {
       ollamaAvailable,
-      provider = ollamaAvailable ? "Ollama" : "Dados",
+      provider = ollamaAvailable ? _chat.Name : "Dados",
     });
   }
 

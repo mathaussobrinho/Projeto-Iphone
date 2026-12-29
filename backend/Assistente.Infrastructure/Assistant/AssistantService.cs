@@ -12,20 +12,17 @@ public sealed class AssistantService : IAssistantService
 
   private readonly AppDbContext _db;
   private readonly IChatProvider _chat;
-  private readonly OllamaChatProvider _ollama;
   private readonly AssistantContextBuilder _context;
   private readonly AssistantActionExecutor _actions;
 
   public AssistantService(
     AppDbContext db,
     IChatProvider chat,
-    OllamaChatProvider ollama,
     AssistantContextBuilder context,
     AssistantActionExecutor actions)
   {
     _db = db;
     _chat = chat;
-    _ollama = ollama;
     _context = context;
     _actions = actions;
   }
@@ -91,7 +88,7 @@ public sealed class AssistantService : IAssistantService
         item.Text));
     }
 
-    var ollamaAvailable = await _ollama.IsAvailableAsync(cancellationToken);
+    var ollamaAvailable = await _chat.IsAvailableAsync(cancellationToken);
     var prepMs = requestStopwatch.ElapsedMilliseconds;
     // #region agent log
     AgentDebugLog.Write(
@@ -157,7 +154,9 @@ public sealed class AssistantService : IAssistantService
 
   public Task<bool> IsOllamaAvailableAsync(CancellationToken cancellationToken)
   {
-    return _ollama.IsAvailableAsync(cancellationToken);
+    // Nome mantido por compatibilidade com o app publicado; significa
+    // "provedor de IA configurado disponível" (Groq por padrão).
+    return _chat.IsAvailableAsync(cancellationToken);
   }
 
   private async Task<Conversation?> ResolveConversationAsync(

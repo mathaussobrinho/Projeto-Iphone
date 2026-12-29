@@ -29,10 +29,10 @@ services:
       Integrations__Strava__ClientSecret: ${STRAVA_CLIENT_SECRET:-}
       Integrations__Strava__RedirectUri: ${STRAVA_REDIRECT_URI:-}
       Integrations__Strava__Scope: read,activity:read_all
-      AI__Provider: Ollama
-      AI__Ollama__BaseUrl: http://127.0.0.1:11434
-      AI__Ollama__Model: qwen3.5:4b
-      AI__Ollama__TimeoutSeconds: '120'
+      AI__Provider: Groq
+      GROQ_API_KEY: ${GROQ_API_KEY:-}
+      GROQ_MODEL: ${GROQ_MODEL:-llama-3.3-70b-versatile}
+      AI__Ollama__Enabled: 'false'
     ports:
       - '127.0.0.1:5080:5080'
     depends_on:
