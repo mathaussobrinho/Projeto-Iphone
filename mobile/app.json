@@ -7,14 +7,22 @@
         "foregroundImage": "./assets/images/android-icon-foreground.png",
         "monochromeImage": "./assets/images/android-icon-monochrome.png"
       },
-      "predictiveBackGestureEnabled": false
+      "predictiveBackGestureEnabled": false,
     },
     "backgroundColor": "#0B0D10",
     "experiments": {
       "typedRoutes": true
     },
     "extra": {
-      "apiUrl": "https://api.mathaus.site"
+      "apiUrl": "https://api.mathaus.site",
+      "router": {
+        "asyncRoutes": {
+          "web": true
+        }
+      },
+      "eas": {
+        "projectId": "c906640c-a785-4644-96ab-a124bd09abdf"
+      }
     },
     "icon": "./assets/images/icon.png",
     "ios": {
@@ -62,7 +70,8 @@
     "updates": {
       "checkAutomatically": "ON_LOAD",
       "enabled": true,
-      "fallbackToCacheTimeout": 0
+      "fallbackToCacheTimeout": 0,
+      "url": "https://u.expo.dev/c906640c-a785-4644-96ab-a124bd09abdf"
     },
     "userInterfaceStyle": "dark",
     "version": "1.0.0",
@@ -70,6 +79,7 @@
       "bundler": "metro",
       "favicon": "./assets/images/favicon.png",
       "output": "server"
-    }
+    },
+    "owner": "mathausdev"
   }
 }
