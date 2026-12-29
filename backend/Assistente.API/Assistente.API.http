@@ -1,0 +1,6 @@
+@Assistente.API_HostAddress = http://localhost:5167
+
+GET {{Assistente.API_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

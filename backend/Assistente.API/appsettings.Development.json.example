@@ -1,0 +1,26 @@
+{
+  "ConnectionStrings": {
+    "Database": "Host=127.0.0.1;Port=5432;Database=assistente;Username=postgres;Password=SUA_SENHA"
+  },
+  "AI": {
+    "Provider": "Ollama",
+    "Ollama": {
+      "BaseUrl": "http://127.0.0.1:11434",
+      "Model": "qwen3.5:4b",
+      "TimeoutSeconds": 120,
+      "Think": false,
+      "KeepAlive": "30m"
+    }
+  },
+  "ExternalAccess": {
+    "ApiKey": "gere-uma-chave-longa-aleatoria-para-muse-e-tunel"
+  },
+  "Integrations": {
+    "Strava": {
+      "ClientId": "SEU_CLIENT_ID",
+      "ClientSecret": "SEU_CLIENT_SECRET",
+      "RedirectUri": "http://SEU_IP_NA_WIFI:5080/api/integrations/strava/callback",
+      "Scope": "read,activity:read_all"
+    }
+  }
+}

@@ -1,0 +1,44 @@
+name: assistente
+
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: assistente
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: assistente
+    volumes:
+      - assistente_pg:/var/lib/postgresql/data
+    restart: unless-stopped
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U assistente -d assistente']
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  api:
+    build:
+      context: ..
+      dockerfile: infra/Dockerfile
+    environment:
+      ASPNETCORE_ENVIRONMENT: Production
+      ConnectionStrings__Database: >-
+        Host=db;Port=5432;Database=assistente;Username=assistente;Password=${POSTGRES_PASSWORD}
+      ExternalAccess__ApiKey: ${EXTERNAL_API_KEY}
+      Integrations__Strava__ClientId: ${STRAVA_CLIENT_ID:-}
+      Integrations__Strava__ClientSecret: ${STRAVA_CLIENT_SECRET:-}
+      Integrations__Strava__RedirectUri: ${STRAVA_REDIRECT_URI:-}
+      Integrations__Strava__Scope: read,activity:read_all
+      AI__Provider: Ollama
+      AI__Ollama__BaseUrl: http://127.0.0.1:11434
+      AI__Ollama__Model: qwen3.5:4b
+      AI__Ollama__TimeoutSeconds: '120'
+    ports:
+      - '127.0.0.1:5080:5080'
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  assistente_pg:

@@ -1,0 +1,10 @@
+namespace Assistente.Domain;
+
+public abstract class AuditableEntity
+{
+    public Guid Id { get; set; }
+
+    public DateTimeOffset CreatedAt { get; set; }
+
+    public DateTimeOffset UpdatedAt { get; set; }
+}

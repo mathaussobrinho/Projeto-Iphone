@@ -1,0 +1,67 @@
+# Dependencies
+node_modules/
+**/node_modules/
+
+# Expo
+.expo/
+**/.expo/
+dist/
+web-build/
+expo-env.d.ts
+
+# Native
+*.jks
+*.p8
+*.p12
+*.key
+*.mobileprovision
+*.orig.*
+mobile/ios/
+mobile/android/
+
+# .NET
+**/bin/
+**/obj/
+**/.vs/
+*.user
+*.suo
+
+# Python / local AI
+.venv/
+venv/
+__pycache__/
+*.pyc
+ai/models/**
+!ai/models/.gitkeep
+ai/whisper/**
+!ai/whisper/.gitkeep
+!ai/whisper/README.md
+ai/tts/**
+!ai/tts/.gitkeep
+!ai/tts/README.md
+
+# Environment and secrets
+**/appsettings.Development.json
+.env
+.env.*
+!.env.example
+!**/.env.example
+*.pem
+muse-handoff.local.txt
+
+# Logs and OS
+*.log
+npm-debug.*
+yarn-debug.*
+yarn-error.*
+.DS_Store
+Thumbs.db
+
+# TypeScript
+*.tsbuildinfo
+
+# IDE
+.idea/
+.vscode/*
+!.vscode/extensions.json
+.cursor/
