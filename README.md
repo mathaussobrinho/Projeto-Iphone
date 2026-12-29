@@ -2,6 +2,45 @@
 
 Assistente pessoal local para iPhone, com conversa, metas, finanças, saúde e rotina. A primeira fase prioriza funcionamento local e gratuito, sem APIs pagas, hospedagem ou publicação na App Store.
 
+## Usar no iPhone na rua (5G), sem conta de desenvolvedor
+
+O app roda no **Expo Go** e já aponta para a API da VPS (`https://api.mathaus.site`), então os dados vêm de lá no Wi-Fi ou no 5G.
+
+**Parte do iPhone (só isso):**
+
+1. Instale o **Expo Go** da App Store e entre com sua conta gratuita do Expo.
+2. Abra o projeto pelo QR Code do túnel (abaixo) ou, depois de publicar o update, pela lista de projetos do Expo Go logado na mesma conta.
+3. Na primeira abertura, em **Configurações**, confira o endereço `https://api.mathaus.site`, cole a chave da API se o servidor pedir, toque em **Salvar** e **Testar conexão**.
+
+**No PC, uma vez:**
+
+```powershell
+cd mobile
+npm install
+npx eas-cli@latest login
+npm run update:configure
+```
+
+O `update:configure` cria o projeto no EAS e grava o `projectId`/`updates.url` no `app.json` — commite esse arquivo depois.
+
+**Abrir com o PC ligado (túnel, funciona no 5G):**
+
+```powershell
+cd mobile
+npm run start:tunnel
+```
+
+Escaneie o QR Code com a câmera do iPhone.
+
+**Abrir sem o PC ligado (EAS Update):**
+
+```powershell
+cd mobile
+npm run update -- --message "descricao da versao"
+```
+
+Depois abra o projeto no Expo Go logado na mesma conta. Só bibliotecas compatíveis com o Expo Go funcionam nesse modo — que é o caso atual do app.
+
 ## Estado atual
 
 **Fase 1 — estrutura inicial.**

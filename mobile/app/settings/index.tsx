@@ -46,7 +46,7 @@ export default function SettingsScreen() {
 
   async function handleSave() {
     if (draft && !isValidApiUrl(draft)) {
-      setFeedback('Informe um endereço no formato http://192.168.0.10:5080.');
+      setFeedback('Informe um endereço no formato https://api.mathaus.site.');
       return;
     }
 
@@ -68,12 +68,13 @@ export default function SettingsScreen() {
         title="Configurações"
         subtitle="Ajuste o endereço da API e acompanhe o que ainda não está ligado."
       />
-      <SimulatedBanner message="O endereço já vem preenchido com este computador. Use Testar conexão para confirmar." />
+      <SimulatedBanner message="O endereço já vem preenchido com a API da VPS. Use Testar conexão para confirmar." />
 
       <Card style={styles.block}>
         <Text style={styles.label}>Endereço da API</Text>
         <Text style={styles.help}>
-          No iPhone, use o IPv4 do computador na Wi-Fi. Não use localhost.
+          Padrão: https://api.mathaus.site — funciona no Wi-Fi e na rua, pelo 5G. Só troque se
+          for testar a API local do PC.
         </Text>
         <TextInput
           value={draft}
@@ -87,13 +88,13 @@ export default function SettingsScreen() {
         />
         {usesLocalhost(draft) ? (
           <Text style={styles.warning}>
-            localhost aponta para o próprio iPhone. Troque pelo IP do computador.
+            localhost aponta para o próprio iPhone. Use https://api.mathaus.site.
           </Text>
         ) : null}
         <Text style={styles.label}>Chave da API (opcional)</Text>
         <Text style={styles.help}>
-          Obrigatória se você definiu ExternalAccess:ApiKey no PC (Muse, túnel). Mesma chave no
-          cartão seguro do Grok.
+          Obrigatória se você definiu ExternalAccess:ApiKey no servidor. Fica salva só neste
+          aparelho.
         </Text>
         <TextInput
           value={keyDraft}
@@ -101,7 +102,7 @@ export default function SettingsScreen() {
           autoCapitalize="none"
           autoCorrect={false}
           secureTextEntry
-          placeholder="Bearer token"
+          placeholder="Chave da API"
           placeholderTextColor={colors.muted}
           style={styles.input}
         />

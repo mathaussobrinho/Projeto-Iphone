@@ -11,12 +11,12 @@ export async function checkApiConnection(apiUrl: string): Promise<ConnectionChec
   if (!isValidApiUrl(normalized)) {
     return {
       ok: false,
-      message: 'Informe um endereço válido, como http://192.168.0.10:5080.',
+      message: 'Informe um endereço válido, como https://api.mathaus.site.',
     };
   }
 
   const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), 4000);
+  const timeout = setTimeout(() => controller.abort(), 8000);
 
   try {
     const response = await fetch(`${normalized}/health`, {
@@ -42,7 +42,7 @@ export async function checkApiConnection(apiUrl: string): Promise<ConnectionChec
     return {
       ok: false,
       message:
-        'Não foi possível alcançar a API. Confira o IP do computador, a porta 5080 e se os dois aparelhos estão na mesma rede.',
+        'Não foi possível alcançar a API. Confira sua internet (Wi-Fi ou 5G) e se o endereço é https://api.mathaus.site.',
     };
   } finally {
     clearTimeout(timeout);
